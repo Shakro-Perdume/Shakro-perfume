@@ -1,0 +1,2092 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<title>Shakro Perfume</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+:root {
+    --bg: #090909;
+    --card: #121210;
+    --line: #5b4720;
+    --gold: #d7ad57;
+    --gold2: #f1d28b;
+    --muted: #aaa08e;
+    --danger: #c65b4c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            #211b0e 0,
+            #090909 38%
+        );
+    color: #eee;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    max-width: 620px;
+    margin: auto;
+    min-height: 100vh;
+    padding-bottom: 86px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    padding: 22px 18px 12px;
+    text-align: center;
+    border-bottom: 1px solid #2a2417;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: var(--gold2);
+    font-weight: 700;
+}
+
+.sub {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-top: 3px;
+}
+
+/* =========================
+   TITLES
+========================= */
+
+.title {
+    font-size: 24px;
+    color: var(--gold2);
+    margin: 22px 18px 4px;
+}
+
+.hint {
+    margin: 0 18px 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   SCREENS
+========================= */
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.grid {
+    display: grid;
+    gap: 12px;
+    padding: 0 14px;
+}
+
+.menu-btn {
+    background:
+        linear-gradient(
+            145deg,
+            #171612,
+            #0e0e0c
+        );
+
+    border: 1px solid #4a3a1d;
+    border-radius: 14px;
+
+    padding: 17px;
+
+    text-align: left;
+    color: #f2dfad;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    transition: .2s;
+}
+
+.menu-btn:active {
+    transform: scale(.98);
+}
+
+.menu-btn:hover {
+    border-color: var(--gold);
+}
+
+.icon {
+    font-size: 23px;
+    width: 30px;
+    text-align: center;
+}
+
+.menu-btn b {
+    display: block;
+    font-size: 15px;
+}
+
+.menu-btn small {
+    display: block;
+    color: #8f887a;
+    margin-top: 3px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background:
+        linear-gradient(
+            145deg,
+            #171612,
+            #0e0e0c
+        );
+
+    border: 1px solid #4a3a1d;
+    border-radius: 14px;
+
+    padding: 16px;
+    margin: 0 14px 12px;
+}
+
+.card h3 {
+    margin: 0 0 12px;
+
+    color: var(--gold);
+
+    font-size: 14px;
+
+    letter-spacing: .5px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.label {
+    display: block;
+
+    color: #aaa18f;
+
+    font-size: 11px;
+
+    margin: 0 0 6px;
+}
+
+.input {
+    width: 100%;
+
+    background: #0b0b09;
+
+    border: 1px solid #594721;
+
+    color: #fff;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    outline: none;
+}
+
+.input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 1px #d7ad5733;
+}
+
+/* =========================
+   PILLS
+========================= */
+
+.pills {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    border: 1px solid #594721;
+
+    background: #0d0d0b;
+
+    color: #cfc3a7;
+
+    border-radius: 9px;
+
+    padding: 9px 12px;
+}
+
+.pill.active {
+    background: #d0a44d;
+    color: #15110a;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primary {
+    width: calc(100% - 28px);
+
+    margin: 4px 14px 14px;
+
+    padding: 14px;
+
+    border: 0;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f1d28b,
+            #b98732
+        );
+
+    color: #161108;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 8px 25px #b9873222;
+}
+
+.primary:active {
+    transform: scale(.98);
+}
+
+.secondary {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #624b20;
+
+    border-radius: 10px;
+
+    background: #12110e;
+
+    color: #e4c778;
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back {
+    margin: 12px 14px 0;
+
+    background: none;
+
+    border: 0;
+
+    color: var(--gold);
+
+    padding: 6px 0;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+    border: 1px solid #a77b28;
+
+    box-shadow:
+        0 0 24px #a77b2822;
+
+    text-align: center;
+}
+
+.big {
+    font-size: 34px;
+
+    color: var(--gold2);
+
+    font-family: Georgia, serif;
+}
+
+.smallgold {
+    color: var(--gold);
+
+    font-size: 12px;
+
+    letter-spacing: .4px;
+}
+
+.breakdown div {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 8px 0;
+
+    border-bottom: 1px solid #252218;
+
+    font-size: 13px;
+}
+
+.breakdown div:last-child {
+    border: 0;
+}
+
+/* =========================
+   LIST ITEMS
+========================= */
+
+.item {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 13px;
+
+    border: 1px solid #40351f;
+
+    border-radius: 11px;
+
+    margin-bottom: 9px;
+
+    background: #11110f;
+}
+
+.item:last-child {
+    margin-bottom: 0;
+}
+
+.item b {
+    color: #e5cf9c;
+}
+
+.muted {
+    color: #8f897c;
+
+    font-size: 12px;
+}
+
+.profit {
+    color: #d7b15f;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.nav {
+    position: fixed;
+
+    bottom: 0;
+
+    left: 0;
+    right: 0;
+
+    background: #0b0b0aee;
+
+    backdrop-filter: blur(14px);
+
+    border-top: 1px solid #3d321e;
+
+    display: flex;
+
+    justify-content: center;
+
+    z-index: 5;
+}
+
+.navin {
+    width: min(620px, 100%);
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+}
+
+.nav button {
+    background: none;
+
+    border: 0;
+
+    color: #8f887a;
+
+    padding: 10px 3px 12px;
+
+    font-size: 10px;
+}
+
+.nav button span {
+    display: block;
+
+    font-size: 19px;
+
+    margin-bottom: 3px;
+}
+
+.nav button.active {
+    color: var(--gold2);
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 92px;
+
+    transform: translateX(-50%);
+
+    background: #242017;
+
+    border: 1px solid #695326;
+
+    color: #f1d28b;
+
+    padding: 11px 16px;
+
+    border-radius: 10px;
+
+    display: none;
+
+    z-index: 10;
+
+    white-space: nowrap;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 420px) {
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .big {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+    <div class="logo">
+        SHAKRO
+    </div>
+
+    <div class="sub">
+        PERFUME
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section id="home" class="screen active">
+
+    <div class="title">
+        Главное меню
+    </div>
+
+    <p class="hint">
+        Управление себестоимостью,
+        рецептами и продажами.
+    </p>
+
+    <div class="grid">
+
+        <button
+            class="menu-btn"
+            onclick="show('calc')"
+        >
+
+            <span class="icon">🧮</span>
+
+            <span>
+                <b>Калькулятор</b>
+
+                <small>
+                    Расчёт себестоимости
+                </small>
+            </span>
+
+        </button>
+
+
+        <button
+            class="menu-btn"
+            onclick="show('recipes')"
+        >
+
+            <span class="icon">🧪</span>
+
+            <span>
+                <b>Мои рецепты</b>
+
+                <small>
+                    Формулы ароматов
+                </small>
+            </span>
+
+        </button>
+
+
+        <button
+            class="menu-btn"
+            onclick="show('sales')"
+        >
+
+            <span class="icon">💰</span>
+
+            <span>
+                <b>Продажи</b>
+
+                <small>
+                    Прибыль и наценка
+                </small>
+            </span>
+
+        </button>
+
+
+        <button
+            class="menu-btn"
+            onclick="show('history')"
+        >
+
+            <span class="icon">📊</span>
+
+            <span>
+                <b>История</b>
+
+                <small>
+                    Расчёты и продажи
+                </small>
+            </span>
+
+        </button>
+
+
+        <button
+            class="menu-btn"
+            onclick="show('profile')"
+        >
+
+            <span class="icon">⚙️</span>
+
+            <span>
+                <b>Профиль</b>
+
+                <small>
+                    Настройки
+                </small>
+            </span>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CALCULATOR
+========================= -->
+
+<section id="calc" class="screen">
+
+    <button
+        class="back"
+        onclick="show('home')"
+    >
+        ← Главное меню
+    </button>
+
+
+    <div class="title">
+        Калькулятор
+    </div>
+
+    <p class="hint">
+        Себестоимость одного флакона
+    </p>
+
+
+    <!-- VOLUME -->
+
+    <div class="card">
+
+        <h3>
+            1. ОБЪЁМ ФЛАКОНА
+        </h3>
+
+        <div
+            class="pills"
+            id="vols"
+        ></div>
+
+    </div>
+
+
+    <!-- CONCENTRATE -->
+
+    <div class="card">
+
+        <h3>
+            2. КОНЦЕНТРАТ
+        </h3>
+
+
+        <label class="label">
+            Название
+        </label>
+
+        <input
+            id="concName"
+            class="input"
+            value="Imperial I — Creed Aventus"
+        >
+
+
+        <div
+            class="row"
+            style="margin-top:10px"
+        >
+
+            <div>
+
+                <label class="label">
+                    Объём, мл
+                </label>
+
+                <input
+                    id="concMl"
+                    class="input"
+                    type="number"
+                    value="2"
+                    min="0"
+                    step="0.1"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="label">
+                    Цена за 1 мл, ₽
+                </label>
+
+                <input
+                    id="concPrice"
+                    class="input"
+                    type="number"
+                    value="45"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WATER -->
+
+    <div class="card">
+
+        <h3>
+            3. ПАРФЮМИРОВАННАЯ ВОДА
+        </h3>
+
+
+        <div class="row">
+
+            <div>
+
+                <label class="label">
+                    Объём, мл
+                </label>
+
+                <input
+                    id="waterMl"
+                    class="input"
+                    type="number"
+                    value="48"
+                    min="0"
+                    step="0.1"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="label">
+                    Цена за 1 мл, ₽
+                </label>
+
+                <input
+                    id="waterPrice"
+                    class="input"
+                    type="number"
+                    value="1.2"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PACKAGING -->
+
+    <div class="card">
+
+        <h3>
+            4. УПАКОВКА И ПРОЧЕЕ
+        </h3>
+
+
+        <div class="row">
+
+            <div>
+
+                <label class="label">
+                    Флакон, ₽
+                </label>
+
+                <input
+                    id="bottle"
+                    class="input"
+                    type="number"
+                    value="48"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="label">
+                    Распылитель, ₽
+                </label>
+
+                <input
+                    id="spray"
+                    class="input"
+                    type="number"
+                    value="10"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="label">
+                    Этикетка, ₽
+                </label>
+
+                <input
+                    id="label"
+                    class="input"
+                    type="number"
+                    value="5"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="label">
+                    Упаковка, ₽
+                </label>
+
+                <input
+                    id="pack"
+                    class="input"
+                    type="number"
+                    value="10"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="primary"
+        onclick="calculate()"
+    >
+        Рассчитать себестоимость →
+    </button>
+
+
+    <div id="calcResult"></div>
+
+</section>
+
+
+<!-- =========================
+     RECIPES
+========================= -->
+
+<section id="recipes" class="screen">
+
+    <button
+        class="back"
+        onclick="show('home')"
+    >
+        ← Главное меню
+    </button>
+
+
+    <div class="title">
+        Мои рецепты
+    </div>
+
+    <p class="hint">
+        Сохранённые формулы Shakro Perfume.
+    </p>
+
+
+    <div
+        id="recipeList"
+        class="card"
+    ></div>
+
+
+    <button
+        class="primary"
+        onclick="saveCurrentRecipe()"
+    >
+        ＋ Сохранить текущий рецепт
+    </button>
+
+</section>
+
+
+<!-- =========================
+     SALES
+========================= -->
+
+<section id="sales" class="screen">
+
+    <button
+        class="back"
+        onclick="show('home')"
+    >
+        ← Главное меню
+    </button>
+
+
+    <div class="title">
+        Продажи
+    </div>
+
+    <p class="hint">
+        Посчитай прибыль с одного
+        или партии флаконов.
+    </p>
+
+
+    <div class="card">
+
+        <label class="label">
+            Цена продажи, ₽
+        </label>
+
+        <input
+            id="salePrice"
+            class="input"
+            type="number"
+            value="1990"
+            min="0"
+            step="1"
+        >
+
+
+        <label
+            class="label"
+            style="margin-top:12px"
+        >
+            Количество флаконов
+        </label>
+
+        <input
+            id="saleQty"
+            class="input"
+            type="number"
+            value="10"
+            min="1"
+            step="1"
+        >
+
+    </div>
+
+
+    <div
+        id="salesResult"
+        class="card result"
+    ></div>
+
+
+    <button
+        class="primary"
+        onclick="saveSale()"
+    >
+        Сохранить продажу
+    </button>
+
+</section>
+
+
+<!-- =========================
+     HISTORY
+========================= -->
+
+<section id="history" class="screen">
+
+    <button
+        class="back"
+        onclick="show('home')"
+    >
+        ← Главное меню
+    </button>
+
+
+    <div class="title">
+        История
+    </div>
+
+    <p class="hint">
+        Последние расчёты и продажи.
+    </p>
+
+
+    <div
+        id="historyList"
+        class="card"
+    ></div>
+
+</section>
+
+
+<!-- =========================
+     PROFILE
+========================= -->
+
+<section id="profile" class="screen">
+
+    <button
+        class="back"
+        onclick="show('home')"
+    >
+        ← Главное меню
+    </button>
+
+
+    <div class="title">
+        Профиль
+    </div>
+
+
+    <div class="card">
+
+        <h3>
+            SHAKRO PERFUME
+        </h3>
+
+        <p style="margin:0 0 6px">
+            Владелец
+        </p>
+
+        <b id="tgName">
+            Shakro
+        </b>
+
+        <p class="muted">
+            Данные хранятся локально
+            в демо-версии.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>
+            НАСТРОЙКИ
+        </h3>
+
+
+        <label class="label">
+            Валюта
+        </label>
+
+        <input
+            class="input"
+            value="₽"
+            disabled
+        >
+
+
+        <label
+            class="label"
+            style="margin-top:12px"
+        >
+            Единицы
+        </label>
+
+        <input
+            class="input"
+            value="мл"
+            disabled
+        >
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BOTTOM NAVIGATION
+========================= -->
+
+<nav class="nav">
+
+    <div class="navin">
+
+        <button
+            onclick="show('calc')"
+            data-nav="calc"
+        >
+            <span>🧮</span>
+            Калькулятор
+        </button>
+
+
+        <button
+            onclick="show('recipes')"
+            data-nav="recipes"
+        >
+            <span>🧪</span>
+            Рецепты
+        </button>
+
+
+        <button
+            onclick="show('sales')"
+            data-nav="sales"
+        >
+            <span>💰</span>
+            Продажи
+        </button>
+
+
+        <button
+            onclick="show('history')"
+            data-nav="history"
+        >
+            <span>📊</span>
+            История
+        </button>
+
+
+        <button
+            onclick="show('profile')"
+            data-nav="profile"
+        >
+            <span>⚙️</span>
+            Профиль
+        </button>
+
+    </div>
+
+</nav>
+
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+</div>
+
+
+<script>
+
+/* =====================================
+   TELEGRAM WEB APP
+===================================== */
+
+const tg =
+    window.Telegram &&
+    window.Telegram.WebApp
+        ? window.Telegram.WebApp
+        : null;
+
+
+if (tg) {
+
+    tg.ready();
+
+    tg.expand();
+
+    try {
+        tg.setHeaderColor("#090909");
+        tg.setBackgroundColor("#090909");
+    } catch (e) {}
+
+}
+
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
+
+let volume = 50;
+
+let lastCost = 144.80;
+
+
+/* =====================================
+   HELPER
+===================================== */
+
+const $ = id =>
+    document.getElementById(id);
+
+
+function num(id) {
+
+    const value =
+        parseFloat($(id).value);
+
+    return Number.isFinite(value)
+        ? value
+        : 0;
+}
+
+
+/* =====================================
+   SCREEN NAVIGATION
+===================================== */
+
+function show(id) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+
+            screen.classList.remove("active");
+
+        });
+
+
+    const screen = $(id);
+
+    if (screen) {
+        screen.classList.add("active");
+    }
+
+
+    document
+        .querySelectorAll(".nav button")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.nav === id
+            );
+
+        });
+
+
+    if (id === "recipes") {
+        renderRecipes();
+    }
+
+
+    if (id === "history") {
+        renderHistory();
+    }
+
+
+    if (id === "sales") {
+        renderSales();
+    }
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================
+   VOLUME BUTTONS
+===================================== */
+
+function initVols() {
+
+    const container = $("vols");
+
+    [10, 30, 50, 100].forEach(v => {
+
+        const button =
+            document.createElement("button");
+
+        button.className =
+            "pill" +
+            (v === 50 ? " active" : "");
+
+        button.textContent =
+            v + " мл";
+
+
+        button.onclick = () => {
+
+            volume = v;
+
+
+            document
+                .querySelectorAll("#vols .pill")
+                .forEach(item => {
+
+                    item.classList.remove(
+                        "active"
+                    );
+
+                });
+
+
+            button.classList.add("active");
+
+        };
+
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+/* =====================================
+   CALCULATOR
+===================================== */
+
+function calculate() {
+
+    const concentrateMl =
+        num("concMl");
+
+    const concentratePrice =
+        num("concPrice");
+
+
+    const waterMl =
+        num("waterMl");
+
+    const waterPrice =
+        num("waterPrice");
+
+
+    const bottle =
+        num("bottle");
+
+    const spray =
+        num("spray");
+
+    const label =
+        num("label");
+
+    const pack =
+        num("pack");
+
+
+    const concentrateCost =
+        concentrateMl *
+        concentratePrice;
+
+
+    const waterCost =
+        waterMl *
+        waterPrice;
+
+
+    const extras =
+        bottle +
+        spray +
+        label +
+        pack;
+
+
+    lastCost =
+        Number(
+            (
+                concentrateCost +
+                waterCost +
+                extras
+            ).toFixed(2)
+        );
+
+
+    const pricePerMl =
+        volume > 0
+            ? lastCost / volume
+            : 0;
+
+
+    $("calcResult").innerHTML = `
+
+        <div class="card result">
+
+            <div class="smallgold">
+                СЕБЕСТОИМОСТЬ
+            </div>
+
+            <div class="big">
+                ${lastCost.toFixed(2)} ₽
+            </div>
+
+            <div class="muted">
+                за 1 флакон (${volume} мл)
+            </div>
+
+
+            <div
+                style="margin-top:12px"
+                class="smallgold"
+            >
+                СТОИМОСТЬ 1 МЛ
+            </div>
+
+
+            <div
+                class="big"
+                style="font-size:24px"
+            >
+                ${pricePerMl.toFixed(2)} ₽
+            </div>
+
+        </div>
+
+
+        <div class="card breakdown">
+
+            <h3>
+                ДЕТАЛИЗАЦИЯ
+            </h3>
+
+
+            <div>
+
+                <span>
+                    Концентрат (${concentrateMl} мл)
+                </span>
+
+                <b>
+                    ${concentrateCost.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Парфюмерная вода (${waterMl} мл)
+                </span>
+
+                <b>
+                    ${waterCost.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Флакон
+                </span>
+
+                <b>
+                    ${bottle.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Распылитель
+                </span>
+
+                <b>
+                    ${spray.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Этикетка
+                </span>
+
+                <b>
+                    ${label.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Упаковка
+                </span>
+
+                <b>
+                    ${pack.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    ИТОГО
+                </strong>
+
+                <strong>
+                    ${lastCost.toFixed(2)} ₽
+                </strong>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    saveHistory(
+        "Расчёт: " +
+        $("concName").value,
+        lastCost
+    );
+
+
+    renderSales();
+
+}
+
+
+/* =====================================
+   HISTORY
+===================================== */
+
+function saveHistory(name, cost) {
+
+    let history =
+        JSON.parse(
+            localStorage.getItem("shakro_history") ||
+            "[]"
+        );
+
+
+    history.unshift({
+
+        name: name,
+
+        cost: Number(cost),
+
+        date:
+            new Date()
+                .toLocaleString("ru-RU")
+
+    });
+
+
+    history =
+        history.slice(0, 50);
+
+
+    localStorage.setItem(
+        "shakro_history",
+        JSON.stringify(history)
+    );
+
+}
+
+
+function renderHistory() {
+
+    const history =
+        JSON.parse(
+            localStorage.getItem("shakro_history") ||
+            "[]"
+        );
+
+
+    if (!history.length) {
+
+        $("historyList").innerHTML = `
+
+            <p class="muted">
+                История пока пуста.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    $("historyList").innerHTML =
+        history.map(item => `
+
+            <div class="item">
+
+                <span>
+
+                    <b>
+                        ${escapeHtml(item.name)}
+                    </b>
+
+                    <br>
+
+                    <span class="muted">
+                        ${item.date}
+                    </span>
+
+                </span>
+
+
+                <strong>
+                    ${Number(item.cost).toFixed(2)} ₽
+                </strong>
+
+            </div>
+
+        `).join("");
+
+}
+
+
+/* =====================================
+   RECIPES
+===================================== */
+
+function saveCurrentRecipe() {
+
+    let recipes =
+        JSON.parse(
+            localStorage.getItem("shakro_recipes") ||
+            "[]"
+        );
+
+
+    recipes.unshift({
+
+        name:
+            $("concName").value,
+
+        volume:
+            volume,
+
+        concentrate:
+            num("concMl"),
+
+        water:
+            num("waterMl"),
+
+        cost:
+            lastCost,
+
+        date:
+            new Date()
+                .toLocaleString("ru-RU")
+
+    });
+
+
+    recipes =
+        recipes.slice(0, 50);
+
+
+    localStorage.setItem(
+        "shakro_recipes",
+        JSON.stringify(recipes)
+    );
+
+
+    toast(
+        "Рецепт сохранён ✓"
+    );
+
+
+    renderRecipes();
+
+}
+
+
+function renderRecipes() {
+
+    const recipes =
+        JSON.parse(
+            localStorage.getItem("shakro_recipes") ||
+            "[]"
+        );
+
+
+    if (!recipes.length) {
+
+        $("recipeList").innerHTML = `
+
+            <p class="muted">
+                Сохрани первый рецепт
+                после расчёта.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    $("recipeList").innerHTML =
+        recipes.map(recipe => `
+
+            <div class="item">
+
+                <span>
+
+                    <b>
+                        ${escapeHtml(recipe.name)}
+                    </b>
+
+                    <br>
+
+                    <span class="muted">
+
+                        ${recipe.volume} мл
+
+                        ·
+
+                        ${recipe.concentrate} мл
+                        концентрата
+
+                        ·
+
+                        ${recipe.water} мл воды
+
+                    </span>
+
+                </span>
+
+
+                <strong>
+
+                    ${Number(recipe.cost)
+                        .toFixed(2)} ₽
+
+                </strong>
+
+            </div>
+
+        `).join("");
+
+}
+
+
+/* =====================================
+   SALES
+===================================== */
+
+function renderSales() {
+
+    const price =
+        num("salePrice") || 1990;
+
+
+    const quantity =
+        num("saleQty") || 10;
+
+
+    const revenue =
+        price * quantity;
+
+
+    const totalCost =
+        lastCost * quantity;
+
+
+    const profit =
+        revenue - totalCost;
+
+
+    const profitPerBottle =
+        price - lastCost;
+
+
+    const markup =
+        lastCost > 0
+            ? ((price / lastCost) - 1) * 100
+            : 0;
+
+
+    $("salesResult").innerHTML = `
+
+        <div class="smallgold">
+            ПРИБЫЛЬ
+        </div>
+
+
+        <div class="big">
+            ${profit.toFixed(2)} ₽
+        </div>
+
+
+        <p class="muted">
+            ${quantity} флаконов ×
+            ${price.toFixed(0)} ₽
+        </p>
+
+
+        <div class="breakdown">
+
+
+            <div>
+
+                <span>
+                    Себестоимость
+                </span>
+
+                <b>
+                    ${totalCost.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Выручка
+                </span>
+
+                <b>
+                    ${revenue.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Прибыль с 1 шт.
+                </span>
+
+                <b class="profit">
+                    ${profitPerBottle.toFixed(2)} ₽
+                </b>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Наценка
+                </span>
+
+                <b>
+                    ${markup.toFixed(0)}%
+                </b>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function saveSale() {
+
+    const price =
+        num("salePrice") || 1990;
+
+
+    const quantity =
+        num("saleQty") || 1;
+
+
+    const profit =
+        (price - lastCost) *
+        quantity;
+
+
+    let history =
+        JSON.parse(
+            localStorage.getItem("shakro_history") ||
+            "[]"
+        );
+
+
+    history.unshift({
+
+        name:
+            `Продажа: ${quantity} шт.`,
+
+        cost:
+            Number(profit.toFixed(2)),
+
+        date:
+            new Date()
+                .toLocaleString("ru-RU")
+
+    });
+
+
+    history =
+        history.slice(0, 50);
+
+
+    localStorage.setItem(
+        "shakro_history",
+        JSON.stringify(history)
+    );
+
+
+    toast(
+        "Продажа сохранена ✓"
+    );
+
+}
+
+
+/* =====================================
+   TELEGRAM USER
+===================================== */
+
+if (
+    tg &&
+    tg.initDataUnsafe &&
+    tg.initDataUnsafe.user
+) {
+
+    const user =
+        tg.initDataUnsafe.user;
+
+
+    const name =
+        [
+            user.first_name,
+            user.last_name
+        ]
+        .filter(Boolean)
+        .join(" ");
+
+
+    if (name) {
+
+        $("tgName").textContent =
+            name;
+
+    }
+
+}
+
+
+/* =====================================
+   TOAST
+===================================== */
+
+function toast(message) {
+
+    const element =
+        $("toast");
+
+
+    element.textContent =
+        message;
+
+
+    element.style.display =
+        "block";
+
+
+    setTimeout(() => {
+
+        element.style.display =
+            "none";
+
+    }, 1800);
+
+}
+
+
+/* =====================================
+   SECURITY / HTML ESCAPE
+===================================== */
+
+function escapeHtml(value) {
+
+    return String(value)
+
+        .replaceAll("&", "&amp;")
+
+        .replaceAll("<", "&lt;")
+
+        .replaceAll(">", "&gt;")
+
+        .replaceAll('"', "&quot;")
+
+        .replaceAll("'", "&#039;");
+
+}
+
+
+/* =====================================
+   EVENTS
+===================================== */
+
+$("salePrice")
+    .addEventListener(
+        "input",
+        renderSales
+    );
+
+
+$("saleQty")
+    .addEventListener(
+        "input",
+        renderSales
+    );
+
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+initVols();
+
+calculate();
+
+renderSales();
+
+renderRecipes();
+
+renderHistory();
+
+</script>
+
+</body>
+</html>
